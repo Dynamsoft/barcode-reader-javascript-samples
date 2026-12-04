@@ -1,43 +1,12 @@
-# Frameworks samples
+# Framework integration samples
 
-This directory contains framework-specific examples demonstrating how to integrate the Dynamsoft Barcode Reader (JavaScript edition) into common web and hybrid frameworks.
+These samples use Dynamsoft Barcode Reader JavaScript SDK (`dynamsoft-barcode-reader-bundle@11.6.6000`). Choose a sample for its run commands and integration notes.
 
-## Sample list
+| Environment | Samples |
+| --- | --- |
+| Web frameworks | [Angular](./angular/README.md), [React](./react/README.md), [Svelte](./svelte/README.md), [Vue](./vue/README.md) |
+| Server-rendered frameworks | [Next.js](./next/README.md), [Nuxt](./nuxt/README.md), [Blazor](./blazor/README.md) |
+| Browser and build tools | [ES modules](./es6/README.md), [TypeScript without a framework](./native-ts/README.md), [RequireJS](./requirejs/README.md), [PWA](./pwa/README.md) |
+| Desktop and mobile hosts | [Electron](./electron/README.md), [Capacitor](./capacitor/README.md), [.NET MAUI Blazor Hybrid](./maui-blazor-hybrid/README.md), [Android WebView](./webview/android/README.md), [iOS WKWebView](./webview/ios/README.md) |
 
-- [angular/](./angular/) — Angular examples.
-- [blazor/](./blazor/) — Blazor (.NET) examples.
-- [capacitor/](./capacitor/) — Capacitor mobile hybrid examples.
-- [electron/](./electron/) — Electron desktop examples.
-- [es6/](./es6/) — Plain ES6 module examples.
-- [maui-blazor-hybrid/](./maui-blazor-hybrid/) — MAUI Blazor Hybrid (.NET) examples.
-- [native-ts/](./native-ts/) — Native TypeScript examples.
-- [next/](./next/) — Next.js examples.
-- [nuxt/](./nuxt/) — Nuxt examples.
-- [pwa/](./pwa/) — Progressive Web App examples.
-- [react/](./react/) — React examples.
-- [requirejs/](./requirejs/) — RequireJS (AMD) examples.
-- [svelte/](./svelte/) — Svelte examples.
-- [vue/](./vue/) — Vue examples.
-- [webview/](./webview/) — Native WebView examples for Android/iOS.
-
-## Quick start
-
-1. Browse into a framework subfolder and choose a subexample, e.g.:
-   ```cmd
-   cd react
-   ```
-1. Follow the subexample README for exact steps. Typical commands:
-   ```cmd
-   - npm install
-   - npm run dev (or npm start / npm run build per the subexample)
-   ```
-2. Open the local dev URL shown in the terminal (ensure you use localhost or HTTPS for camera access).
-
-## Notes
-
-- Serve examples via the framework dev server or a local HTTP server; opening files directly (file://) may break module loading or camera permissions.
-- Camera and microphone access require a secure context (https or localhost).
-- A trial license is included for short-term testing; request a longer trial from Dynamsoft for extended evaluation.
-- For general instructions, license info and API docs, see the repository root README.md.
-
-If a sub-example provides a README, follow it for platform-specific details and additional troubleshooting tips.
+For browser samples, serve the files on `localhost` or over HTTPS for camera access, and allow camera access when prompted. Samples that fetch SDK resources from a CDN need network access for the initial load. See the [repository README](../README.md) for browser requirements and [licensing](https://www.dynamsoft.com/customer/license/trialLicense?product=dbr&package=js&utm_source=sampleReadme), and the [SDK developer guide](https://www.dynamsoft.com/barcode-reader/docs/web/programming/javascript/user-guide/index.html) for API usage.

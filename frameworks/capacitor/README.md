@@ -1,43 +1,22 @@
-# 📦 Scan Single Barcode - Capacitor
+# Camera barcode scanning in Capacitor
 
-This sample demonstrates how to use the foundational API from the [Dynamsoft Barcode Reader JavaScript SDK](https://www.dynamsoft.com/barcode-reader/sdk-javascript/) in a **Capacitor** app to scan a single barcode using the camera.
+This sample runs a TypeScript barcode scanner inside the Android and iOS Capacitor WebViews. It starts continuous scanning and displays the first barcode from each result callback in an alert; it does not stop after the first detection.
 
-We use typescript and rollup inside capacitor for demonstration. You can use any framework you like, or even vanilla javascript.
+## Run the sample
 
-## ✨ Features
+Use Node.js 24 LTS and the native tools for your target platform: Android Studio for Android, or Xcode and CocoaPods on macOS for iOS. From this directory:
 
-- Easy integration with pre-built UI
-- Renders barcode reader inside a Capacitor container
-- Scans one barcode at a time from video
-
-## 🚀 Quick Start
-
-```bash
+```sh
 npm install
 npm run build
 npx cap sync
 ```
 
-Then build your app in Android Studio and Xcode.
+Open the target project with `npx cap open android` or `npx cap open ios` and run on a camera-equipped device. Rebuild and sync after changing the web code.
 
-## 👓 Camera Permission
+## Integration highlights
 
-Notice we add camera permission in `AndroidManifest.xml` and `Info.plist`.
+- [rollup.config.mjs](./rollup.config.mjs) builds the web app into `dist/`, which [capacitor.config.json](./capacitor.config.json) uses as `webDir`. [index.ts](./index.ts) runs the JavaScript SDK inside the WebView and loads engine resources from jsDelivr, not through a native barcode plugin.
+- Android declares `CAMERA` in [AndroidManifest.xml](./android/app/src/main/AndroidManifest.xml). iOS supplies `NSCameraUsageDescription` in [Info.plist](./ios/App/App/Info.plist). Allow camera access on the device when prompted.
 
-[android/app/src/main/AndroidManifest.xml](android/app/src/main/AndroidManifest.xml):
-```xml
-<uses-permission android:name="android.permission.CAMERA" />
-```
-[ios/App/App/Info.plist](ios/App/App/Info.plist):
-```xml
-<key>NSCameraUsageDescription</key>
-<string>Decoding barcodes from video needs to access your camera.</string>
-```
-
-## 📌 Customization
-
-Please check the official [documentation](https://dynamsoft.com/barcode-reader/docs/web/programming/javascript/user-guide/barcode-scanner-customization.html).
-
-## 📄 Support
-
-If you have any questions, feel free to [contact Dynamsoft Support](https://www.dynamsoft.com/company/contact?utm_source=sampleReadme).
+See the [shared license notes](../README.md).

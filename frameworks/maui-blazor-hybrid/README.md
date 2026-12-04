@@ -1,22 +1,15 @@
-# Hello World Sample for MAUI Blazor Hybrid
+# Barcode reading in .NET MAUI Blazor Hybrid
 
-Unlike [Blazor](https://github.com/Dynamsoft/barcode-reader-javascript-samples/tree/main/frameworks/blazor), which primarily runs within a browser; MAUI Blazor Hybrid is designed specifically for building cross-platform applications, utilizing a WebView to execute native JavaScript.
+Unlike the [browser-hosted Blazor sample](../blazor/README.md), this .NET 10 MAUI app runs Razor components natively and executes the JavaScript SDK inside a `BlazorWebView`. It supports camera scanning and image file decoding.
 
-## Preparation
+## Run the sample
 
-We use Visual Studio 2026 and .NET 10.0 (Long Term Support) to build this sample.
+Install the .NET 10 SDK, the .NET MAUI workload, and the platform tools for your target device. Open [dnet_maui_blazor_hybrid.csproj](./dnet_maui_blazor_hybrid.csproj) in a MAUI-capable IDE and Run/Debug on your chosen target. Use a device with a camera to test video decoding.
 
-## Key Files Added or Modified
+## Integration highlights
 
-* `Components/Pages/Home.razor`
-* `Components/Pages/DecodeImage.razor`
-* `Components/Pages/DecodeVideo.razor`
-* `wwwroot/index.html`: Add dbrjs library from CDN and initialize license
-* `wwwroot/decodeImage.js`
-* `wwwroot/decodeVideo.js`
-* `MauiProgram.cs`: Prevent iOS webview from repeatedly displaying authorization prompts
-* `MainPage.xaml.cs`: Configurate iOS and Android webview
-* `Platform/Android/AndroidManifest.xml`: Add `CAMERA`
-* `Platform/Android/PermissionManagingBlazorWebChromeClient.cs`: Handle permissions from Android webview
-* `Platform/iOS/Info.plist`: Add `NSCameraUsageDescription`
-* `Platform/MacCatalyst/Info.plist`: Add `NSCameraUsageDescription`
+- [wwwroot/index.html](./wwwroot/index.html) loads the SDK from jsDelivr and initializes the license. The Razor [video](./Components/Pages/DecodeVideo.razor) and [image](./Components/Pages/DecodeImage.razor) pages call [decodeVideo.js](./wwwroot/decodeVideo.js) and [decodeImage.js](./wwwroot/decodeImage.js) through `IJSRuntime`.
+- The video page checks native camera permission before calling JavaScript. On Android, the [manifest](./Platforms/Android/AndroidManifest.xml) declares `CAMERA`, and [MainPage.xaml.cs](./MainPage.xaml.cs) wires up a [WebChromeClient](./Platforms/Android/PermissionManagingBlazorWebChromeClient.cs) to handle WebView permission requests separately.
+- The [iOS](./Platforms/iOS/Info.plist) and [Mac Catalyst](./Platforms/MacCatalyst/Info.plist) property lists provide `NSCameraUsageDescription`. [MauiProgram.cs](./MauiProgram.cs) adds the WebView camera permission delegate on both platforms. Keep automatic WebView grants scoped to trusted content in your own app.
+
+See the [shared license notes](../README.md).
