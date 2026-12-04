@@ -8,7 +8,7 @@ Open [dbrjswebview.xcodeproj](./dbrjswebview.xcodeproj/project.pbxproj) in Xcode
 
 ## Integration highlights
 
-- [ViewController.swift](./dbrjswebview/ViewController.swift) enables inline media playback and loads [decodeFileInVideo.html](./dbrjswebview/html/decodeFileInVideo.html) from the app bundle with `loadFileURL`. The HTML loads the SDK from jsDelivr and initializes the license.
+- [ViewController.swift](./dbrjswebview/ViewController.swift) enables inline media playback and loads [decodeBarcodeInVideo.html](./dbrjswebview/html/decodeBarcodeInVideo.html) from the app bundle with `loadFileURL`. The HTML loads the SDK from jsDelivr and initializes the license.
 - [Info.plist](./dbrjswebview/Info.plist) supplies `NSCameraUsageDescription` for the system prompt. The controller also implements the `WKUIDelegate` media capture permission callback to grant the WebView request for the sample page. In an app that can navigate elsewhere, limit such grants to trusted content.
 
 See the [shared license notes](../../README.md) and the [Android WebView sample](../android/README.md).
