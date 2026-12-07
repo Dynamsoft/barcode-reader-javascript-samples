@@ -1247,14 +1247,6 @@
             ? (multi ? "Download an image and feed it to the sample." : "Download this image and feed it to the sample.")
             : (multi ? "Point your phone (running the sample) at any of these images. Click to enlarge." : "Point your phone (running the sample) at this image. Click to enlarge.")) + "</p>" +
           '<div class="mat-grid' + (multi ? " multi" : "") + '">';
-        s.materials.forEach(function (mid) {
-          var m = MATERIALS[mid];
-          if (!m) return;
-          var fileUrl = MATERIAL_DIR + m.file;
-          html += '<button class="preview" type="button" data-full="' + esc(fileUrl) + '" data-label="' + esc(m.label) + '">' +
-            '<img src="' + esc(fileUrl) + '" alt="' + esc(m.label) + '" loading="lazy">' +
-            '<span class="mat-label">' + esc(m.label) + "</span></button>";
-        });
         html += "</div></div>";
       }
     }
@@ -1267,16 +1259,44 @@
       catch (e) { qrHost.innerHTML = '<div class="fallback">QR unavailable</div>'; }
     }
 
-    // graceful fallback for material images that have not been added yet
-    var imgs = detailContent.querySelectorAll(".preview img");
-    for (var i = 0; i < imgs.length; i++) {
-      imgs[i].addEventListener("error", function () {
-        var btn = this.closest(".preview");
-        if (!btn) return;
-        var file = btn.getAttribute("data-full").split("/").pop();
-        btn.outerHTML = '<span class="fallback"><span>Scan material coming soon</span><code>' + esc(file) + "</code></span>";
+    var materialGrid = detailContent.querySelector(".mat-grid");
+    if (materialGrid) {
+      s.materials.forEach(function (mid) {
+        var material = MATERIALS[mid];
+        if (material) appendMaterialPreview(materialGrid, material);
       });
     }
+  }
+
+  function appendMaterialPreview(grid, material) {
+    var fileUrl = MATERIAL_DIR + material.file;
+    var button = document.createElement("button");
+    button.className = "preview";
+    button.type = "button";
+    button.addEventListener("click", function () {
+      openLightbox(fileUrl, material.label);
+    });
+
+    var img = document.createElement("img");
+    img.alt = material.label;
+    img.loading = "lazy";
+    img.addEventListener("error", function () {
+      var fallback = document.createElement("span");
+      fallback.className = "fallback";
+      var message = document.createElement("span");
+      message.textContent = "Scan material coming soon";
+      var filename = document.createElement("code");
+      filename.textContent = material.file.split("/").pop();
+      fallback.append(message, filename);
+      button.replaceWith(fallback);
+    });
+    img.src = fileUrl;
+
+    var label = document.createElement("span");
+    label.className = "mat-label";
+    label.textContent = material.label;
+    button.append(img, label);
+    grid.append(button);
   }
 
   function selectSample(id) {
@@ -1397,11 +1417,6 @@
   document.getElementById("search").addEventListener("input", function () {
     state.query = this.value.trim().toLowerCase();
     renderList();
-  });
-
-  detailContent.addEventListener("click", function (e) {
-    var preview = e.target.closest(".preview");
-    if (preview) openLightbox(preview.getAttribute("data-full"), preview.getAttribute("data-label"));
   });
 
   document.getElementById("sheetClose").addEventListener("click", closeSheet);
