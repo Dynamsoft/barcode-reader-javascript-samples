@@ -149,9 +149,9 @@
         }
       });
       barcodeScannerView.append(cameraView.getUIElement());
-      cameraEnhancer.setScanRegion({ x: 30, y: 35, width: 40, height: 30, isMeasuredInPercentage: true });
-      cameraView.setScanRegionMaskVisible(false);
-      cameraView.setScanLaserVisible(false);
+      cameraEnhancer.setScanRegion({ x: 15, y: 30, width: 70, height: 30, isMeasuredInPercentage: true });
+      //cameraView.setScanRegionMaskVisible(false);
+      //cameraView.setScanLaserVisible(false);
       return { cameraEnhancer, cvRouter };
     }
 
