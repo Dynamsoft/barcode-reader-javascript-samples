@@ -14,39 +14,43 @@
 
 <body>
   <div class="container">
-    <!-- This div will host the barcode scanner's camera view -->
-    <div class="barcode-scanner-view"></div>
-    <div class="guide-view">
-      <span>Please click the "<span style="color: #999999;">Open Camera</span>" button below to open the scanning interface.</span>
+    <div class="scanner">
+      <div class="barcode-scanner-view"></div>
+      <svg class="scan-reticle" viewBox="0 0 96 96" aria-hidden="true" hidden>
+        <circle class="lock-track" cx="48" cy="48" r="40"/>
+        <circle class="lock-progress" cx="48" cy="48" r="40" pathLength="1" transform="rotate(-90 48 48)"/>
+        <path class="reticle-cross" d="M33 48h10m10 0h10M48 33v10m0 10v10"/>
+      </svg>
+      <button type="button" class="play-btn" aria-label="Play and scan" aria-describedby="scan-guide">
+        <span aria-hidden="true">&#9654;</span>
+      </button>
+      <p id="scan-guide" class="guide-view" role="status"></p>
     </div>
 
     <div class="form-view">
       <div class="item pn">
-        <label class="title">Product Name: </label>
-        <input type="text">
+        <label class="title" for="product-name">Product Name: </label>
+        <input id="product-name" type="text" placeholder="Sample Product">
       </div>
-      <div class="item sn">
-        <label class="title">SN: </label>
+      <div class="item scan-field">
+        <label class="title" for="sn">SN: </label>
         <div class="content">
-          <input type="text">
-          <button class="open-btn open-sn">Open Camera</button>
-          <button class="decode-btn decode-sn">Decode to Auto-Fill</button>
+          <input id="sn" type="text">
+          <button type="button" class="scan-status" disabled></button>
         </div>
       </div>
-      <div class="item mac">
-        <label class="title">MAC: </label>
+      <div class="item scan-field">
+        <label class="title" for="mac">MAC: </label>
         <div class="content">
-          <input type="text">
-          <button class="open-btn open-mac">Open Camera</button>
-          <button class="decode-btn decode-mac">Decode to Auto-Fill</button>
+          <input id="mac" type="text">
+          <button type="button" class="scan-status" disabled></button>
         </div>
       </div>
-      <div class="item eid">
-        <label class="title">EID: </label>
+      <div class="item scan-field">
+        <label class="title" for="eid">EID: </label>
         <div class="content">
-          <input type="text">
-          <button class="open-btn open-eid">Open Camera</button>
-          <button class="decode-btn decode-mac">Decode to Auto-Fill</button>
+          <input id="eid" type="text">
+          <button type="button" class="scan-status" disabled></button>
         </div>
       </div>
     </div>
@@ -55,64 +59,194 @@
   <script>
     const guideView = document.querySelector(".guide-view");
     const barcodeScannerView = document.querySelector(".barcode-scanner-view");
-    const scanBtns = document.querySelectorAll(".open-btn");
-    const decodeBtns = document.querySelectorAll(".decode-btn");
+    const playBtn = document.querySelector(".play-btn");
+    const reticle = document.querySelector(".scan-reticle");
+    const lockProgress = reticle.querySelector(".lock-progress");
+    const LOCK_DURATION_MS = 1000;
+    const MAX_RESULT_GAP_MS = 750;
+    const fields = Array.from(document.querySelectorAll(".scan-field"), (row) => ({
+      row,
+      input: row.querySelector("input"),
+      status: row.querySelector(".scan-status"),
+      label: row.querySelector("label").textContent.trim().replace(/:$/, ""),
+      scanned: false
+    }));
+    let selected = 0;
+    let scanning = false;
+    let scanner;
+    let onBarcodeFrame;
+    let lock;
+    let lockTimeout;
+    let lockAnimation;
 
-    Dynamsoft.License.LicenseManager.initLicense("DLS2eyJvcmdhbml6YXRpb25JRCI6IjIwMDAwMSJ9");
-    const pInit = (async () => {
+    function resetLock() {
+      clearTimeout(lockTimeout);
+      lockAnimation?.cancel();
+      lockAnimation = undefined;
+      lock = undefined;
+      reticle.classList.remove("locked");
+    }
+
+    function coversAim(item, cameraEnhancer, x, y) {
+      const corners = item.location?.points;
+      if (corners?.length !== 4) return false;
+      const points = corners.map((point) => cameraEnhancer.convertToClientCoordinates(point));
+      // A point inside the barcode quadrilateral is on the same side of every edge.
+      const sides = points.map((point, index) => {
+        const next = points[(index + 1) % points.length];
+        return (next.x - point.x) * (y - point.y) - (next.y - point.y) * (x - point.x);
+      });
+      return (sides.every((side) => side >= 0) && sides.some((side) => side > 0))
+        || (sides.every((side) => side <= 0) && sides.some((side) => side < 0));
+    }
+
+    function trackBarcode(items, cameraEnhancer, confirm) {
+      const bounds = reticle.getBoundingClientRect();
+      const x = bounds.left + bounds.width / 2;
+      const y = bounds.top + bounds.height / 2;
+      const matches = items.filter((item) => coversAim(item, cameraEnhancer, x, y));
+      if (matches.length !== 1) {
+        resetLock();
+        return;
+      }
+
+      const { text, format } = matches[0];
+      const now = performance.now();
+      if (!lock || lock.text !== text || lock.format !== format || now - lock.lastSeen > MAX_RESULT_GAP_MS) {
+        resetLock();
+        lock = { text, format, started: now };
+        reticle.classList.add("locked");
+        lockAnimation = lockProgress.animate(
+          { strokeDashoffset: ["1", "0"] },
+          { duration: LOCK_DURATION_MS, fill: "forwards" }
+        );
+      }
+      lock.lastSeen = now;
+      clearTimeout(lockTimeout);
+      // A full animation is not confirmation: require a fresh, matching result.
+      if (now - lock.started >= LOCK_DURATION_MS) {
+        onBarcodeFrame = undefined;
+        confirm(text);
+      } else {
+        lockTimeout = setTimeout(resetLock, MAX_RESULT_GAP_MS);
+      }
+    }
+
+    async function initScanner() {
+      /** LICENSE ALERT - README
+       * Specify a license key using "initLicense()".
+       * Get a 30-day trial at https://www.dynamsoft.com/customer/license/trialLicense?utm_source=samples&product=dbr&package=js
+       * LICENSE ALERT - THE END
+       */
+      Dynamsoft.License.LicenseManager.initLicense("DLS2eyJvcmdhbml6YXRpb25JRCI6IjIwMDAwMSJ9");
       const cameraView = await Dynamsoft.DCE.CameraView.createInstance();
       const cameraEnhancer = await Dynamsoft.DCE.CameraEnhancer.createInstance(cameraView);
       const cvRouter = await Dynamsoft.CVR.CaptureVisionRouter.createInstance();
-
       cvRouter.setInput(cameraEnhancer);
-      barcodeScannerView.append(cameraView.getUIElement());
-
-      return {
-        cameraView,
-        cameraEnhancer,
-        cvRouter
-      }
-    })();
-
-    for (let i = 0; i < scanBtns.length; i++) {
-      const scanBtn = scanBtns[i];
-      const decodeBtn = decodeBtns[i];
-
-      scanBtn.addEventListener("click", async (e) => {
-        const { cameraView, cameraEnhancer, cvRouter } = await pInit;
-        if (cameraEnhancer.isOpen()) return;
-        await cameraEnhancer.open();
-
-        const target = e.target.classList[1].split("-")[1];
-        const targetInput = document.querySelector(`.${target} input`);
-
-        const resultReceiver = new Dynamsoft.CVR.CapturedResultReceiver();
-        resultReceiver.onDecodedBarcodesReceived = (result) => {
-          //  Display the first detected barcode's text in an alert
-          targetInput.value = result.barcodeResultItems[0].text;
-          guideView.style.display = "flex";
-          barcodeScannerView.style.display = "none";
-          scanBtn.style.display = "inline-block";
-          decodeBtn.style.display = "none";
-          decodeBtn.innerText = "Decode to Auto-Fill";
-          cameraEnhancer.close();
-          cvRouter.stopCapturing();
-          cvRouter.removeResultReceiver(resultReceiver);
+      await cvRouter.addResultReceiver({
+        onCapturedResultReceived(result) {
+          onBarcodeFrame?.(result.decodedBarcodesResult?.barcodeResultItems ?? []);
         }
-        await cvRouter.addResultReceiver(resultReceiver);
-
-        guideView.style.display = "none";
-        barcodeScannerView.style.display = "block";
-        scanBtn.style.display = "none";
-        decodeBtn.style.display = "inline-block";
-      })
-
-      decodeBtn.addEventListener("click", async () => {
-        decodeBtn.innerText = "Scanning...";
-        const { cameraView, cameraEnhancer, cvRouter } = await pInit;
-        await cvRouter.startCapturing("ReadSingleBarcode");
-      })
+      });
+      barcodeScannerView.append(cameraView.getUIElement());
+      cameraEnhancer.setScanRegion({ x: 30, y: 35, width: 40, height: 30, isMeasuredInPercentage: true });
+      cameraView.setScanRegionMaskVisible(false);
+      cameraView.setScanLaserVisible(false);
+      return { cameraEnhancer, cvRouter };
     }
+
+    function render(message) {
+      fields.forEach(({ row, input, status, label, scanned }, index) => {
+        const active = index === selected;
+        const text = scanned ? (active ? "Scan again" : "Scanned") : "";
+        row.classList.toggle("selected", active);
+        input.readOnly = scanning && active;
+        status.textContent = text;
+        status.disabled = scanning || !scanned;
+        status.setAttribute("aria-label", `${label}: ${text || "Not scanned"}`);
+      });
+      playBtn.hidden = scanning;
+      playBtn.disabled = selected === -1;
+      guideView.textContent = message || (selected === -1
+        ? "All fields scanned. Select a field to scan again."
+        : fields[selected].scanned
+          ? `Press Scan again or Play to rescan ${fields[selected].label}.`
+          : `Press Play to scan ${fields[selected].label}.`);
+    }
+
+    fields.forEach(({ row, input, status }, index) => {
+      function selectField() {
+        if (scanning) return;
+        selected = index;
+        render();
+      }
+      row.addEventListener("click", selectField);
+      status.addEventListener("click", (event) => {
+        if (selected !== index || status.disabled) return;
+        event.stopPropagation();
+        startScan();
+      });
+      input.addEventListener("focus", selectField);
+      input.addEventListener("input", () => {
+        fields[index].scanned = false;
+        if (!scanning) selected = index;
+        render(scanning ? guideView.textContent : undefined);
+      });
+    });
+
+    async function startScan() {
+      if (scanning || selected === -1) return;
+      const field = fields[selected];
+      scanning = true;
+      render(`Starting camera for ${field.label}...`);
+      let message;
+      try {
+        scanner ??= await initScanner();
+        const { cameraEnhancer, cvRouter } = scanner;
+        if (cameraEnhancer.getCameraState() !== "open") {
+          await cameraEnhancer.open();
+        } else if (cameraEnhancer.isPaused()) {
+          await cameraEnhancer.resume();
+        }
+        reticle.removeAttribute("hidden");
+        const barcode = new Promise((resolve) => {
+          onBarcodeFrame = (items) => trackBarcode(items, cameraEnhancer, resolve);
+        });
+        await cvRouter.startCapturing("ReadBarcodes_SpeedFirst");
+        const seconds = LOCK_DURATION_MS / 1000;
+        render(`Aim at the ${field.label} barcode and hold for ${seconds} ${seconds === 1 ? "second" : "seconds"}.`);
+        const text = await barcode;
+        await cvRouter.stopCapturing();
+        await cameraEnhancer.pause();
+
+        field.input.value = text;
+        field.scanned = true;
+        const next = fields.findIndex(({ scanned }, index) => index > selected && !scanned);
+        selected = next === -1 ? fields.findIndex(({ scanned }) => !scanned) : next;
+      } catch (error) {
+        onBarcodeFrame = undefined;
+        message = `Camera scan failed: ${error.message || error}`;
+        if (scanner) {
+          try {
+            try {
+              await scanner.cvRouter.stopCapturing();
+            } finally {
+              scanner.cameraEnhancer.close();
+            }
+          } catch (cleanupError) {
+            message += ` Camera cleanup failed: ${cleanupError.message || cleanupError}`;
+          }
+        }
+      } finally {
+        onBarcodeFrame = undefined;
+        resetLock();
+        reticle.setAttribute("hidden", "");
+        scanning = false;
+        render(message);
+      }
+    }
+    playBtn.addEventListener("click", startScan);
+    render();
   </script>
 </body>
 
