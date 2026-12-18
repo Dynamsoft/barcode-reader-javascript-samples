@@ -149,10 +149,10 @@
         }
       });
       barcodeScannerView.append(cameraView.getUIElement());
-      cameraEnhancer.setScanRegion({ x: 15, y: 30, width: 70, height: 30, isMeasuredInPercentage: true });
-      //cameraView.setScanRegionMaskVisible(false);
+      cameraEnhancer.setScanRegion({ x: 20, y: 20, width: 60, height: 60, isMeasuredInPercentage: true });
+      cameraView.setScanRegionMaskVisible(false);
       //cameraView.setScanLaserVisible(false);
-      return { cameraEnhancer, cvRouter };
+      return { cameraView, cameraEnhancer, cvRouter };
     }
 
     function render(message) {
@@ -160,6 +160,7 @@
         const active = index === selected;
         const text = scanned ? (active ? "Scan again" : "Scanned") : "";
         row.classList.toggle("selected", active);
+        row.classList.toggle("scanning", active && scanning);
         input.readOnly = scanning && active;
         status.textContent = text;
         status.disabled = scanning || !scanned;
@@ -200,9 +201,10 @@
       scanning = true;
       render(`Starting camera for ${field.label}...`);
       let message;
+      let filled = false;
       try {
         scanner ??= await initScanner();
-        const { cameraEnhancer, cvRouter } = scanner;
+        const { cameraView, cameraEnhancer, cvRouter } = scanner;
         if (cameraEnhancer.getCameraState() !== "open") {
           await cameraEnhancer.open();
         } else if (cameraEnhancer.isPaused()) {
@@ -212,15 +214,17 @@
         const barcode = new Promise((resolve) => {
           onBarcodeFrame = (items) => trackBarcode(items, cameraEnhancer, resolve);
         });
-        await cvRouter.startCapturing("ReadBarcodes_SpeedFirst");
+        await cvRouter.startCapturing("ReadSingleBarcode");
         const seconds = LOCK_DURATION_MS / 1000;
         render(`Aim at the ${field.label} barcode and hold for ${seconds} ${seconds === 1 ? "second" : "seconds"}.`);
         const text = await barcode;
         await cvRouter.stopCapturing();
         await cameraEnhancer.pause();
+        cameraView.clearAllInnerDrawingItems();
 
         field.input.value = text;
         field.scanned = true;
+        filled = true;
         const next = fields.findIndex(({ scanned }, index) => index > selected && !scanned);
         selected = next === -1 ? fields.findIndex(({ scanned }) => !scanned) : next;
       } catch (error) {
@@ -243,6 +247,12 @@
         reticle.setAttribute("hidden", "");
         scanning = false;
         render(message);
+      }
+      if (filled) {
+        field.row.scrollIntoView({
+          block: "nearest",
+          behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth"
+        });
       }
     }
     playBtn.addEventListener("click", startScan);
