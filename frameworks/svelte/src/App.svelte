@@ -1,4 +1,5 @@
 <script lang="ts">
+  import svelteLogo from "../logo.svg";
   import VideoCapture from "./components/VideoCapture.svelte";
   import ImageCapture from "./components/ImageCapture.svelte";
 
@@ -9,7 +10,7 @@
   <div class="App">
     <div class="title">
       <h2 class="title-text">Hello World for Svelte</h2>
-      <img class="title-logo" src="../logo.svg" alt="svelte" />
+      <img class="title-logo" src={svelteLogo} alt="svelte" />
     </div>
     <div class="buttons-container">
       <button
