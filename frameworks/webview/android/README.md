@@ -9,6 +9,6 @@ Open this directory in Android Studio and sync the Gradle project. The project u
 ## Integration highlights
 
 - [MainActivity.kt](./app/src/main/java/com/dynamsoft/dbrjswebview/MainActivity.kt) uses `WebViewAssetLoader` to serve the bundled [decodeBarcodeInVideo.html](./app/src/main/assets/decodeBarcodeInVideo.html) from `https://appassets.androidplatform.net` rather than `file://`. The page loads the SDK from jsDelivr and initializes the license.
-- The [manifest](./app/src/main/AndroidManifest.xml) declares `CAMERA`. The activity handles the WebView's `RESOURCE_VIDEO_CAPTURE` request and grants that resource only after Android camera permission is granted; the manifest declaration alone is not enough.
+- The [manifest](./app/src/main/AndroidManifest.xml) declares `CAMERA`. The activity handles the WebView's `RESOURCE_VIDEO_CAPTURE` request and grants that resource only after Android camera permission is granted; the manifest declaration alone is not enough. The handler does not check the origin of the request. In an app that can navigate elsewhere, limit such grants to trusted content.
 
 See the [shared license notes](../../README.md) and the [iOS WebView sample](../ios/README.md).
