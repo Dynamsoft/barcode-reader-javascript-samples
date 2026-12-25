@@ -20,7 +20,7 @@ The following shows how to host the sample and collect frames.
 
 The sample can be downloaded from
 
-<a target_="blank" href="https://github.com/Dynamsoft/barcode-reader-javascript-samples/tree/main/scenarios/debug" alt="Debug Sample on GitHub">Debug Sample on GitHub</a>
+<a target="_blank" href="https://github.com/Dynamsoft/barcode-reader-javascript-samples/tree/main/scenarios/debug" alt="Debug Sample on GitHub">Debug Sample on GitHub</a>
 
 Note that the entire folder is required. To download only the files in this folder, try using "https://downgit.github.io/#/home".
 
@@ -36,13 +36,19 @@ Run the following script to install all dependencies.
 
 `npm install`
 
+* Create a self-signed certificate
+
+Recent versions of Node.js reject the 1024-bit key in the folder "pem" with the error `ERR_SSL_EE_KEY_TOO_SMALL`. That key is also public. Replace the key and the certificate with your own before you start the server:
+
+`openssl req -x509 -newkey rsa:2048 -nodes -days 365 -subj "/CN=localhost" -keyout pem/ryans-key.pem -out pem/ryans-cert.pem`
+
 * Start the server
 
 We defined the web server logic in the file "app.js", to start it, run the following script:
 
 `node app.js`
 
-Note that we have used self-signed certificates to enable SSL on the port 4443.
+Note that the server uses the self-signed certificate in the folder "pem" to enable SSL on the port 4443.
 
 ### Use the sample page
 
@@ -50,8 +56,10 @@ Once the server is up and running, open the page on the device that will do the 
 
 > Note that the device should be in the same WiFi network as the server machine. 
 
-You will see a warning due to self-signing. Please ignore and keep processing.
+You will see a warning due to self-signing. Please ignore it and proceed.
 
-Click the button "start capturing" and try to read barcodes, the frames will then be uploaded to the folder "debug\public\collect" as images (.png) on the server. When you have collected enough frames, please click "stop capturing", otherwise, new frames will continue to flood in.
+Select the "send image to" checkbox. Click the button "start capturing" and try to read barcodes. The frames will then be uploaded to the folder "debug\public\collect" as images (.png) on the server. When you have collected enough frames, please click "stop capturing", otherwise, new frames will continue to flood in.
+
+> Any device in the same network can upload to this server and view the images in "collect". Stop the server when you finish.
 
 Check the images to make sure that they correctly represent the actual usage scenario, then zip and send them to Dynamsoft for technical assistance.
