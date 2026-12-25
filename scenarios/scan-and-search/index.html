@@ -18,7 +18,7 @@
 
   <!-- Always-visible camera view -->
   <div id="barcode-scanner-view">
-    <!-- Transparent overlay covering the full view; center click toggles play/pause -->
+    <!-- Transparent overlay covering the full view; a click on the center icon toggles play/pause -->
     <div id="camera-toggle-area" class="loading" aria-hidden="true">
       <div id="loading-spinner"></div>
       <div id="play-pause-icon" role="button" tabindex="0" aria-label="Toggle scanning"></div>
@@ -95,7 +95,7 @@
     const ALL_2D_BF = ['BF_PDF417', 'BF_QR_CODE', 'BF_DATAMATRIX', 'BF_AZTEC', 'BF_MICRO_QR', 'BF_MICRO_PDF417', 'BF_DOTCODE'];
     const ALL_1D_BF = ['BF_EAN_13', 'BF_EAN_8', 'BF_UPC_A', 'BF_UPC_E', 'BF_CODE_128', 'BF_CODE_39', 'BF_CODE_93', 'BF_ITF', 'BF_CODABAR', 'BF_GS1_DATABAR'];
 
-    // Display name → BF ID (1D only — 2D formats are not exposed in the filter UI)
+    // Display name → BF ID (the formats that the Custom preset offers)
     const FORMAT_TO_BF = {
       "EAN-13":    "BF_EAN_13",
       "EAN-8":     "BF_EAN_8",
@@ -112,7 +112,7 @@
       "Aztec":     "BF_AZTEC",
     };
 
-    // Preset → 1D BF ID array (written to BarcodeReaderTaskSettingOptions[0].BarcodeFormatIds)
+    // Preset → BF ID array (written to BarcodeReaderTaskSettingOptions[0].BarcodeFormatIds)
     const PRESET_FORMAT_IDS = {
       all:        [...ALL_1D_BF, ...ALL_2D_BF],
       retail:     ['BF_EAN_13', 'BF_EAN_8', 'BF_UPC_A', 'BF_UPC_E'],
@@ -195,17 +195,19 @@
         // 3a. Format filter — BarcodeReaderTaskSettingOptions[0].BarcodeFormatIds
         tempSetting.BarcodeReaderTaskSettingOptions[0].BarcodeFormatIds = getActiveFormatIds();
 
-        // 3b. String length filter — BarcodeFormatSpecificationOptions[0].BarcodeTextLengthRangeArray
+        // 3b. String length filter — BarcodeTextLengthRangeArray of every BarcodeFormatSpecificationOptions entry
         const minLen = minLengthInput.value !== "" ? parseInt(minLengthInput.value, 10) : null;
         const maxLen = maxLengthInput.value !== "" ? parseInt(maxLengthInput.value, 10) : null;
         const lengthRange = (minLen !== null || maxLen !== null)
           ? [{ MinValue: minLen ?? 0, MaxValue: maxLen ?? 999999 }]
           : [];
-        tempSetting.BarcodeFormatSpecificationOptions[1].BarcodeTextLengthRangeArray = lengthRange;
 
-        // 3c. Keyword / regex filter — BarcodeFormatSpecificationOptions[0].BarcodeTextRegExPattern
+        // 3c. Keyword / regex filter — BarcodeTextRegExPattern of every BarcodeFormatSpecificationOptions entry
         const pattern = buildRegexPattern(keywordRules);
-        tempSetting.BarcodeFormatSpecificationOptions[1].BarcodeTextRegExPattern = pattern;
+        for (const spec of tempSetting.BarcodeFormatSpecificationOptions) {
+          spec.BarcodeTextLengthRangeArray = lengthRange;
+          spec.BarcodeTextRegExPattern = pattern;
+        }
 
         // 4. Apply updated settings
         await cvRouter.initSettings(tempSetting);

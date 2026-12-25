@@ -10,14 +10,14 @@ A demo that scans a barcode and performs a product information lookup using the 
 ## Features
 
 - Always-visible camera view that starts scanning automatically on page load
-- Click anywhere on the camera view to pause or resume scanning
+- Click the play/pause icon in the center of the camera view to pause or resume scanning
 - Collapsible **Filters** panel to narrow down which barcodes are accepted:
   - **Barcode Format** — choose a preset (All, 1D Retail, 1D Industrial, 2D Codes) or build a custom format selection
   - **String Length** — accept only barcodes whose text falls within a minimum/maximum character count
   - **Keyword Rules** — add one or more rules that the barcode text must satisfy (contains, does not contain, starts with, ends with, or matches a regex)
   - An indicator badge on the Filters button shows when any filter is active
 - Result deduplication so the same barcode does not fire repeatedly
-- Scanning pauses automatically after a successful read; resume by clicking the camera view
+- Scanning pauses automatically after a successful read; resume by clicking the play icon
 - Text input lets you type or paste a barcode value manually and search without scanning
 - Search results are displayed in a text area below the input
 
@@ -25,7 +25,7 @@ A demo that scans a barcode and performs a product information lookup using the 
 
 1. The camera opens and starts scanning automatically.
 2. When a barcode that passes all active filters is detected, its value is placed in the text input and scanning pauses.
-3. Click the **Search** button (or click the camera view to resume and scan again).
+3. Click the **Search** button (or click the play icon to resume and scan again).
 4. Placeholder product data is shown in the Search Result area.
 5. Alternatively, type any value into the text input and click **Search** at any time.
 
