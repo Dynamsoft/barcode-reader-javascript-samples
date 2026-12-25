@@ -68,7 +68,7 @@
       type="file"
       multiple
       on:change={captureImage}
-      accept=".jpg,.jpeg,.icon,.gif,.svg,.webp,.png,.bmp"
+      accept=".jpg,.jpeg,.ico,.gif,.svg,.webp,.png,.bmp"
     />
   </div>
   <div class="result">{resultText}</div>

@@ -58,7 +58,7 @@ function ImageCapture() {
   return (
     <div className="image-capture-container">
       <div className="input-container">
-        <input type="file" multiple accept=".jpg,.jpeg,.icon,.gif,.svg,.webp,.png,.bmp" onChange={captureImage} />
+        <input type="file" multiple accept=".jpg,.jpeg,.ico,.gif,.svg,.webp,.png,.bmp" onChange={captureImage} />
       </div>
       <div className="results">{resultText}</div>
     </div>

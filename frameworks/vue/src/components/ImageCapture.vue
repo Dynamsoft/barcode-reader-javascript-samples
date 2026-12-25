@@ -59,7 +59,7 @@ onBeforeUnmount(async () => {
 <template>
   <div class="image-capture-container">
     <div class="input-container">
-      <input type="file" multiple @change="captureImage" accept=".jpg,.jpeg,.icon,.gif,.svg,.webp,.png,.bmp" />
+      <input type="file" multiple @change="captureImage" accept=".jpg,.jpeg,.ico,.gif,.svg,.webp,.png,.bmp" />
     </div>
     <div class="results">{{ resultText }}</div>
   </div>
