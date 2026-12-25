@@ -104,6 +104,7 @@ class ViewController: UIViewController, WKUIDelegate {
 
     // Auto grant camera access
     // Refer: https://stackoverflow.com/a/72729381/6414094
+    @available(iOS 15.0, *)
     func webView(_ webView: WKWebView, 
         requestMediaCapturePermissionFor 
         origin: WKSecurityOrigin,initiatedByFrame
