@@ -4,7 +4,7 @@ This Android sample runs the JavaScript SDK in a WebView hosted by a Kotlin acti
 
 ## Run the sample
 
-Open this directory in Android Studio and sync the Gradle project. The project uses the Gradle 7.5 wrapper and Android SDK Platform 33. Run the `app` configuration on a camera-equipped Android device and allow camera access when prompted.
+Open this directory in Android Studio and sync the Gradle project. The project uses the Gradle 7.5 wrapper and Android SDK Platform 33. Gradle 7.5 runs on Java 18 or earlier, and the Android Gradle plugin 7.4 needs Java 11 or later. If your Android Studio uses a newer JDK, select JDK 17 as the Gradle JDK in the Gradle settings. Run the `app` configuration on a camera-equipped Android device and allow camera access when prompted.
 
 ## Integration highlights
 

@@ -37,7 +37,6 @@ const ASSETS_TO_CACHE = [
   // `${engineResourcePaths.dbrBundle}parser-resources/AADHAAR.data`,
   // `${engineResourcePaths.dbrBundle}parser-resources/AAMVA_DL_ID.data`,
   // `${engineResourcePaths.dbrBundle}parser-resources/GS1_AI.data`,
-  // `${engineResourcePaths.dbrBundle}parser-resources/MRTD.data`,
   // `${engineResourcePaths.dbrBundle}parser-resources/SOUTH_AFRICA_DL.data`,
   // `${engineResourcePaths.dbrBundle}parser-resources/VIN.data`,
 ];

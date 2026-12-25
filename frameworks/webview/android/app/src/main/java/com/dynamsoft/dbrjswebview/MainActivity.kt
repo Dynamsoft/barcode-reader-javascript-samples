@@ -30,7 +30,7 @@ class MainActivity : AppCompatActivity() {
         myWebView.loadUrl("https://appassets.androidplatform.net/assets/decodeBarcodeInVideo.html")
     }
 
-    // Warning: If you use online url, you don't need `LocalContentWebViewClient`
+    // Warning: If you use online url, you don't need `MyWebViewClient`
     // Refer: https://developer.android.com/develop/ui/views/layout/webapps/load-local-content?hl=en
     private inner class MyWebViewClient : WebViewClientCompat() {
 

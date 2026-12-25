@@ -88,7 +88,7 @@
           cameraView.setScanLaserVisible(true);
         }else{
           // In iOS PWA, if camera open failed,
-          // failback to `singleFrameMode = 'camera'`.
+          // fall back to `singleFrameMode = 'camera'`.
           // In iOS PWA wasm is slow, so we increase the timeout.
           const cvrSettings = await cvRouter.outputSettings('ReadBarcodes_SpeedFirst');
           cvrSettings.CaptureVisionTemplates[0].Timeout = 15000; 
