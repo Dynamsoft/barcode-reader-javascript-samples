@@ -35,7 +35,7 @@
           resultView.innerHTML = "";
           for (let item of result.barcodeResultItems) {
             const div = document.createElement("div");
-            div.innerHTML = `format: ${item.formatString}<br> text: ${item.text} <br> ------------------`;
+            div.innerText = `format: ${item.formatString}\n text: ${item.text} \n ------------------`;
             resultView.append(div);
           }
         }

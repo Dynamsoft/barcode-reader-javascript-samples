@@ -124,7 +124,11 @@
       for (let item of processedResult) {
         const resultItem = document.createElement("li");
         resultItem.className = "parsed-result-item";
-        resultItem.innerHTML = `<strong>${item.description}: </strong><span>${item.value}</span>`;
+        const description = document.createElement("strong");
+        description.textContent = `${item.description}: `;
+        const value = document.createElement("span");
+        value.textContent = item.value;
+        resultItem.append(description, value);
         resultList.push(resultItem);
       }
       parsedResultList.append(...resultList);

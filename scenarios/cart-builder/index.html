@@ -152,9 +152,11 @@
       cart.forEach((item) => {
         const div = document.createElement("div");
         div.className = "cart-item";
-        div.innerHTML = `<span>${item.name}</span><span>$${item.price.toFixed(
-          2
-        )}</span>`;
+        const name = document.createElement("span");
+        name.textContent = item.name;
+        const price = document.createElement("span");
+        price.textContent = `$${item.price.toFixed(2)}`;
+        div.append(name, price);
         cartDiv.appendChild(div);
       });
     }
