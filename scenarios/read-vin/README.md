@@ -12,13 +12,13 @@ This focused demo decodes and parses VIN barcodes from live camera input. It sho
 ## Features
 
 - Decode VIN barcodes from the camera (common 1D/2D formats used for VIN encoding)
-- Validate VIN length/characters and show parsing/validation results
+- Parse the VIN and show the fields, or the error if the parsing fails
 - Simple UI for testing camera input and parsing rules
 
 ## How it works
 
 - The demo initializes the barcode reader and captures live video frames from the camera.
-- When a barcode is detected, the raw text is displayed and validated against VIN rules (length 17, allowed characters). If a parsing template is available, parsed fields are shown alongside the raw VIN.
+- When a barcode is detected, the raw text is displayed and passed to the Code Parser with the `VIN` specification. The parsed fields are shown alongside the raw VIN.
 
 ## Quick start
 
@@ -32,7 +32,7 @@ Opening HTML files directly may not work as expected. Instead, run a local devel
 
 - Use a higher camera resolution for reliable decoding and parsing.
 - If a barcode isn't found, move closer to the VIN region or increase the camera resolution.
-- VIN validation: the demo checks for 17 characters and excludes I, O, Q characters which are not used in VINs.
+- VIN validation: a VIN has 17 characters and does not contain I, O, or Q. The page does not check this itself. Add the check if your app needs it.
 
 ## Notes
 
