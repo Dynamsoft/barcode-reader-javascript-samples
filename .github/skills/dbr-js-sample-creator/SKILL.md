@@ -55,7 +55,7 @@ Image/Camera Input → CaptureVisionRouter (with template) → CapturedResult
 <!-- Barcode-only bundle (smaller) -->
 <script src="https://cdn.jsdelivr.net/npm/dynamsoft-barcode-reader-bundle@11.6.6000/dist/dbr.bundle.js"></script>
 
-<!-- Full DCV bundle (includes ImageEditorView, QuadDrawingItem, DrawingLayer) -->
+<!-- Full DCV bundle (includes ImageEditorView) -->
 <script src="https://cdn.jsdelivr.net/npm/dynamsoft-capture-vision-bundle@3.4.2001/dist/dcv.bundle.js"></script>
 ```
 
@@ -67,7 +67,8 @@ All APIs are on the global `Dynamsoft` object:
 - `Dynamsoft.License.LicenseManager`
 - `Dynamsoft.CVR.CaptureVisionRouter`, `Dynamsoft.CVR.CapturedResultReceiver`
 - `Dynamsoft.DCE.CameraView`, `Dynamsoft.DCE.CameraEnhancer`
-- `Dynamsoft.DCE.ImageEditorView`, `Dynamsoft.DCE.QuadDrawingItem` *(dcv.bundle only)*
+- `Dynamsoft.DCE.QuadDrawingItem`
+- `Dynamsoft.DCE.ImageEditorView` *(dcv.bundle only)*
 - `Dynamsoft.Utility.MultiFrameResultCrossFilter`
 - `Dynamsoft.Core.CoreModule`, `Dynamsoft.Core.EnumCapturedResultItemType`
 

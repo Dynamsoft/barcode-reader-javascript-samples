@@ -178,7 +178,7 @@ await cvRouter.addResultReceiver(resultReceiver);
 ### `onDecodedBarcodesReceived` parameter: `DecodedBarcodesResult`
 
 ```ts
-result.barcodeResultItems   // BarcodeResultItem[] — may be empty between frames
+result.barcodeResultItems   // BarcodeResultItem[] — the callback does not run for frames without a barcode
 result.errorCode            // number — 0 means success
 result.errorString          // string
 ```
@@ -292,8 +292,8 @@ Methods are on `CameraView` (inherited from the abstract `View` class).
 
 ```ts
 interface TipConfig {
-  topLeftPoint: { x: number; y: number }; // position of tip box
-  width: number;                          // tip box width
+  topLeftPoint?: { x: number; y: number }; // position of tip box
+  width?: number;                         // tip box width
   duration: number;                       // auto-hide after N milliseconds
   coordinateBase?: "view" | "image";      // coordinate system (default: "view")
 }
@@ -325,11 +325,12 @@ cameraView.updateTipMessage("Hold the phone closer to the barcode.");
 
 ### Typical Usage — Show Tips Based on Scan Results
 
-Tips are **not auto-triggered** by the SDK in JavaScript. Control them manually in your
-result callback:
+Tips are **not auto-triggered** by the SDK in JavaScript. Control them manually in
+`onCapturedResultReceived`, because `onDecodedBarcodesReceived` does not run for frames without a barcode:
 
 ```js
-resultReceiver.onDecodedBarcodesReceived = (result) => {
+resultReceiver.onCapturedResultReceived = (result) => {
+  if (!result.decodedBarcodesResult) {
     // No barcode detected — show guidance
     cameraView.updateTipMessage("Move closer to the barcode.");
     cameraView.setTipVisible(true);
@@ -393,7 +394,7 @@ const styleId = Dynamsoft.DCE.DrawingStyleManager.createDrawingStyle({
 });
 
 // Add drawing items (e.g., highlight a barcode location)
-const rectItem = new Dynamsoft.DCE.DrawingItem.RectDrawingItem(
+const rectItem = new Dynamsoft.DCE.RectDrawingItem(
   { x: 100, y: 100, width: 200, height: 50 },
   styleId
 );

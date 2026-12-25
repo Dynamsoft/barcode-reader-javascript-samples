@@ -38,7 +38,7 @@ Source: `hello-world.html`
         resultView.innerHTML = "";
         for (let item of result.barcodeResultItems) {
           const div = document.createElement("div");
-          div.innerHTML = `format: ${item.formatString}<br> text: ${item.text} <br> ------------------`;
+          div.innerText = `format: ${item.formatString}\n text: ${item.text} \n ------------------`;
           resultView.append(div);
         }
       };
@@ -121,7 +121,7 @@ Key differences from Pattern 1:
 Source: `read-an-image.html`
 
 ```html
-<input id="input-file" type="file" accept=".jpg,.jpeg,.icon,.gif,.svg,.webp,.png,.bmp" />
+<input id="input-file" type="file" accept=".jpg,.jpeg,.ico,.gif,.svg,.webp,.png,.bmp" />
 <span id="decoding" style="display: none;">Decoding...</span>
 <div id="results"></div>
 
@@ -221,7 +221,7 @@ Source: `frameworks/es6/es6.html`
 
 ## Pattern 5: Restrict Barcode Formats (Scan QR Codes Only) — Best Practice
 
-Source: `scenarios/scan-qr-code/`
+Source: `scenarios/scan-qr-code/` (it uses the JSON template alternative below)
 
 Use `getSimplifiedSettings` / `updateSettings` on a preset template to restrict decoding to a
 specific format. **This is the recommended approach for simple format filtering** — prefer it over

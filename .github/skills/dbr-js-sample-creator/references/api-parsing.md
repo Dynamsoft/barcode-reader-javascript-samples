@@ -1,6 +1,6 @@
 # DBR JavaScript Sample Creator — API Reference: Code Parsing (GS1, Driver's License, VIN)
 
-The `dynamsoft-code-parser-bundle` or `dynamsoft-barcode-reader-bundle` includes a **CodeParser**
+The `dynamsoft-barcode-reader-bundle` includes a **CodeParser**
 module that extracts structured fields from barcode content — e.g., GS1 Application Identifiers,
 AAMVA driver's license fields, or VIN components.
 
@@ -12,10 +12,10 @@ Use CodeParser when you need to **parse the decoded barcode text** into structur
 
 | Use case | Spec to load | Template |
 |---|---|---|
-| GS1 barcodes (retail, logistics) | `"GS1_AI"` | `"ReadAndParseGS1"` or custom |
-| US/Canada driver's license (PDF417) | `"AAMVA_DL_ID"` | `"ReadAndParseDriversLicense"` or custom |
+| GS1 barcodes (retail, logistics) | `"GS1_AI"` | custom, such as `"ReadGS1AI"` in `scenarios/read-and-parse-GS1-AI/` |
+| US/Canada driver's license (PDF417) | `"AAMVA_DL_ID"` | custom, such as `"ReadDriversLicense"` in `scenarios/read-a-drivers-license/` |
 | South Africa driver's license | `"SOUTH_AFRICA_DL"` | custom |
-| Vehicle Identification Number | `"VIN"` | `"ReadAndParseVIN"` or custom |
+| Vehicle Identification Number | `"VIN"` | custom, such as `"ReadVIN"` in `scenarios/read-vin/` |
 
 ---
 
@@ -102,8 +102,8 @@ Dynamsoft.DCP.CodeParserModule.loadSpec("GS1_AI");
 
         // Access individual fields
         const parsedObj = JSON.parse(parsed.jsonString);
-        for (let field of Object.keys(parsedObj)) {
-          console.log(`${field}: ${parsedObj[field]}`);
+        for (let info of parsedObj.ResultInfo) {
+          console.log(`${info.FieldName}: ${info.Value}`);
         }
       } catch (ex) {
         // Not a parseable format — display raw text
@@ -131,18 +131,17 @@ Dynamsoft.DCP.CodeParserModule.loadSpec("AAMVA_DL_ID");
 resultReceiver.onDecodedBarcodesReceived = async (result) => {
   for (let item of result.barcodeResultItems) {
     // Driver's licenses are typically PDF417 barcodes
-    if (item.formatString !== "PDF_417") continue;
+    if (item.formatString !== "PDF417") continue;
 
     try {
       const parsed = await parser.parse(item.bytes);
-      const data = JSON.parse(parsed.jsonString);
 
       // Common AAMVA fields
-      console.log("Name:", data.lastName, data.firstName);
-      console.log("DOB:", data.dateOfBirth);
-      console.log("License #:", data.licenseNumber);
-      console.log("Expiry:", data.expirationDate);
-      console.log("State:", data.jurisdictionCode);
+      console.log("Name:", parsed.getFieldValue("lastName"), parsed.getFieldValue("firstName"));
+      console.log("DOB:", parsed.getFieldValue("birthDate"));
+      console.log("License #:", parsed.getFieldValue("licenseNumber"));
+      console.log("Expiry:", parsed.getFieldValue("expirationDate"));
+      console.log("State:", parsed.getFieldValue("jurisdictionCode"));
     } catch (ex) {
       console.log("Parse failed — raw text:", item.text);
     }

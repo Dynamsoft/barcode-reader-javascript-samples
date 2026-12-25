@@ -35,7 +35,8 @@ Just clone the repository and open it in your AI-enabled editor. The skill is ac
 │   ├── api-sdk.md                    # SDK loading (CDN/npm/ES6), namespaces, CoreModule, templates
 │   ├── api-camera.md                 # CameraView, CameraEnhancer, result receiver, filter
 │   ├── api-image.md                  # File/image capture, CapturedResult, BarcodeResultItem
-│   ├── api-frameworks.md             # React, Vue, Angular integration patterns
+│   ├── api-frameworks.md             # React, Vue, Angular, Next.js integration patterns
+│   ├── api-parsing.md                # CodeParser for GS1, driver's license (AAMVA), VIN parsing
 │   └── sample-patterns.md            # Complete working code for every common scenario
 └── evals/
     └── evals.json                    # Test prompts & expectations for skill validation

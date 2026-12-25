@@ -174,7 +174,7 @@ function ImageCapture() {
 
   return (
     <div>
-      <input type="file" multiple accept=".jpg,.jpeg,.icon,.gif,.svg,.webp,.png,.bmp" onChange={captureImage} />
+      <input type="file" multiple accept=".jpg,.jpeg,.ico,.gif,.svg,.webp,.png,.bmp" onChange={captureImage} />
       <div>{resultText}</div>
     </div>
   );
@@ -317,7 +317,7 @@ onBeforeUnmount(async () => {
 
 <template>
   <div>
-    <input type="file" multiple accept=".jpg,.jpeg,.icon,.gif,.svg,.webp,.png,.bmp" @change="captureImage" />
+    <input type="file" multiple accept=".jpg,.jpeg,.ico,.gif,.svg,.webp,.png,.bmp" @change="captureImage" />
     <div style="white-space: pre-wrap;">{{ resultText }}</div>
   </div>
 </template>

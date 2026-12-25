@@ -50,7 +50,7 @@ result.errorString  // description
 
 ```ts
 item.text           // string — decoded barcode content
-item.formatString   // string — e.g., "QR_CODE", "CODE_128", "EAN_13", "PDF_417"
+item.formatString   // string — e.g., "QR_CODE", "CODE_128", "EAN_13", "PDF417"
 item.format         // number — numeric format enum (EnumBarcodeFormat)
 item.location       // Quadrilateral — four corner points of the barcode
 item.location.points  // [Point, Point, Point, Point]
@@ -76,7 +76,7 @@ if (!items.length) {
 ## File Input Pattern (Plain HTML)
 
 ```html
-<input id="input-file" type="file" accept=".jpg,.jpeg,.icon,.gif,.svg,.webp,.png,.bmp" />
+<input id="input-file" type="file" accept=".jpg,.jpeg,.ico,.gif,.svg,.webp,.png,.bmp" />
 <span id="decoding" style="display:none;">Decoding...</span>
 <div id="results"></div>
 
@@ -308,4 +308,4 @@ The SDK accepts the same formats as the browser's `<input type="file" accept="..
 .jpg, .jpeg, .png, .bmp, .gif, .svg, .webp, .ico
 ```
 
-Use `accept=".jpg,.jpeg,.icon,.gif,.svg,.webp,.png,.bmp"` on file inputs (matches existing samples).
+Use `accept=".jpg,.jpeg,.ico,.gif,.svg,.webp,.png,.bmp"` on file inputs (matches existing samples).

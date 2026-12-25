@@ -28,5 +28,6 @@ The `references/` directory contains:
 - `api-sdk.md` — SDK loading, namespaces, CoreModule, preset templates
 - `api-camera.md` — CameraView, CameraEnhancer, result receiver, dedup filter
 - `api-image.md` — File capture, CapturedResult, BarcodeResultItem properties
-- `api-frameworks.md` — React, Vue, Angular complete component patterns
+- `api-frameworks.md` — React, Vue, Angular, Next.js (App Router) complete component patterns
+- `api-parsing.md` — CodeParser for GS1, driver's license (AAMVA), VIN parsing
 - `sample-patterns.md` — Copy-paste ready code for all common scenarios
