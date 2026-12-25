@@ -29,7 +29,7 @@ Opening HTML files directly may not work as expected. Instead, run a local devel
 
 1. Install the [Five Server extension](https://marketplace.visualstudio.com/items?itemName=yandeu.five-server) from the VS Code Marketplace.
 
-2. Right-click on `cart-builder.html` and select "Open with Five Server".
+2. Right-click on `index.html` and select "Open with Five Server".
 
 ## 💡 Tips
 

@@ -4,14 +4,14 @@ This directory contains focused scenario samples that show common real-world use
 
 Included samples
 
-- [pick-one-to-fill/](./pick-one-to-fill/) — Picking the correct one from multiple candidates by scanning barcodes.
+- [pick-one-to-fill/](./pick-one-to-fill/) — Fills a selected form field by scanning the matching barcode on a label.
 - [cart-builder/](./cart-builder/) — Single-page demo illustrating adding scanned items into a shopping cart.
 - [scan-and-search/](./scan-and-search/) — Example that scans a barcode and performs a lookup/search operation.
 - [tip-and-beep/](./tip-and-beep/) — Camera scanning with rotating tip messages and beep feedback on successful detection.
 - [show-result-texts-on-the-video/](./show-result-texts-on-the-video/) — Overlay decoded text on live video while scanning.
-- [batch-inventory/](./batch-inventory/) — Batch scanning workflow for inventory collection and export.
+- [batch-inventory/](./batch-inventory/) — Batch scanning workflow for inventory collection with a session summary.
 - [read-a-drivers-license/](./read-a-drivers-license/) — Demo for reading and parsing a driver's license image/data.
-- [read-vin/](./read-vin/) — Demo for reading and parsing a VIN(vehicle identification number) code.
+- [read-vin/](./read-vin/) — Demo for reading and parsing a VIN (vehicle identification number) code.
 - [read-and-parse-GS1-AI/](./read-and-parse-GS1-AI/) — Example showing GS1 AI parsing and data extraction.
 - [scan-qr-code/](./scan-qr-code/) — QR code targeted demo and settings.
 - [scan-datamatrix-code/](./scan-datamatrix-code/) — DataMatrix code targeted demo and settings.
@@ -20,7 +20,7 @@ Included samples
 - [scan-common-2D-codes/](./scan-common-2D-codes/) — Focused on common 2D barcode formats decoding.
 - [scan-1D-Retail/](./scan-1D-Retail/) — 1D retail barcode tuning example.
 - [scan-1D-Industrial/](./scan-1D-Industrial/) — 1D industrial barcode tuning example.
-- [scan-from-distance/](./scan-from-distance/) — Demo for scanning barcodes from a distance (zoom/ROI tuning).
+- [scan-from-distance/](./scan-from-distance/) — Demo for scanning barcodes from a distance (auto zoom and decoder tuning).
 - [locate-an-item-with-barcode/](./locate-an-item-with-barcode/) — UI to help locate items with barcodes in a list or layout.
 - [grid-barcode-reading/](./grid-barcode-reading/) — Scan a grid of DataMatrix / QR codes from an uploaded image with fast scan, layout analysis, and deep decode.
 - [use-typescript-in-ui-definition/](./use-typescript-in-ui-definition/) — Uses React as the framework for business logic, TypeScript for the UI definition script portion, and imports the UI definition JS in UMD format.

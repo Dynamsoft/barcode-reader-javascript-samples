@@ -1,6 +1,6 @@
 # 🔭 Scan From Distance
 
-A demo that demonstrates techniques for scanning barcodes from a distance (ROI, zoom and resolution tuning) using the Dynamsoft Barcode Reader (JavaScript edition).
+A demo that demonstrates techniques for scanning barcodes from a distance (auto zoom and decoder tuning) using the Dynamsoft Barcode Reader (JavaScript edition).
 
 ## Included files
 
@@ -10,12 +10,12 @@ A demo that demonstrates techniques for scanning barcodes from a distance (ROI, 
 
 ## ✨ Features
 
-- Camera/ROI/decoder tuning for distant targets  
-- Example configuration for resolution and ROI adjustments  
+- Auto zoom and decoder tuning for distant targets  
+- Example configuration for localization and barcode scaling  
 
 ## 🔧 How it works
 
-- The demo adjusts camera resolution and ROI to favor distant targets, and exposes decoder parameters to improve detection at smaller apparent sizes.  
+- The demo enables the auto zoom feature (`EF_AUTO_ZOOM`) of the camera, and loads decoder parameters that improve detection at smaller apparent sizes.  
 - The sample shows common trade-offs and provides an example JSON to reproduce settings.
 
 ## Quick start

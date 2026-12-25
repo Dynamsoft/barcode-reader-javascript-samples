@@ -1,10 +1,10 @@
 # Scan DataMatrix Code
 
-This sample demonstrates decoding DataMatrix barcodes from camera or image input using the Dynamsoft Barcode Reader (JavaScript edition).
+This sample demonstrates decoding DataMatrix barcodes from the camera using the Dynamsoft Barcode Reader (JavaScript edition).
 
 ## Included files
 
-- `index.html` — Demo page (camera & image input) and UI.
+- `index.html` — Demo page (camera view) and UI.
 - `ReadDataMatrix.json` — Example configuration used by the sample.
 - `index.css` — styles for the demo.
 
@@ -14,7 +14,7 @@ Opening HTML files directly may not work as expected. Instead, run a local devel
 
 1. Install the [Five Server extension](https://marketplace.visualstudio.com/items?itemName=yandeu.five-server) from the VS Code Marketplace.
 
-2. Right-click on `index.html` and select "Open with Five Server". This will serve the application at `http://127.0.0.1:5500/index.html`.
+2. Right-click on `index.html` and select "Open with Five Server". This will open the page in your browser.
 
 3. Allow camera access when prompted and point the camera at a barcode.
 

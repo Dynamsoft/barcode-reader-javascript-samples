@@ -58,13 +58,15 @@ git clone https://github.com/Dynamsoft/barcode-reader-javascript-samples.git --d
 
 ## Running the Samples Locally
 
-The standalone samples in the `basics/` folder (`hello-world.html`, `scan-a-single-barcode.html`, `read-an-image.html`) and scenario samples load the SDK from a CDN, so you can open them directly by double-clicking — no web server required (an internet connection is needed).
+The standalone samples in the `basics/` folder (`hello-world.html`, `scan-a-single-barcode.html`, `read-an-image.html`) load the SDK from a CDN, so you can open them directly by double-clicking — no web server required (an internet connection is needed). The "Try a sample image" button in `read-an-image.html` requires a web server.
 
-To browse all available samples, open `index.html` in your browser — it links to every sample in the repository.
+The scenario samples also load the SDK from a CDN. Most of them load a JSON template or another local file, which browsers block for pages opened from the local disk. Open the scenario samples through a web server.
+
+To browse the samples, open `index.html` in your browser. It links to every sample in the repository except `scenarios/debug/` and `scenarios/use-typescript-in-ui-definition/`, which have their own README files.
 
 For framework samples, follow the instructions in each subfolder's README (typically `npm install` then `npm run dev`).
 
-If you need a web server for standalone or scenario samples, here's a quick method using [Visual Studio Code](https://code.visualstudio.com/):
+If you need a web server for standalone or scenario samples, open the root folder of the repository in the server, because some samples load files from the `assets/` folder. Here's a quick method using [Visual Studio Code](https://code.visualstudio.com/):
 
 1. Install the [Five Server extension](https://marketplace.visualstudio.com/items?itemName=yandeu.five-server) from the VS Code Marketplace.
 
@@ -154,12 +156,12 @@ If you have any questions, feel free to [contact Dynamsoft support](https://www.
 
 ### Scenarios
 
-- [pick-one-to-fill/](./scenarios/pick-one-to-fill/) — Picking the correct one from multiple candidates by scanning barcodes.
+- [pick-one-to-fill/](./scenarios/pick-one-to-fill/) — Fills a selected form field by scanning the matching barcode on a label.
 - [cart-builder/](./scenarios/cart-builder/) — Single-page demo illustrating adding scanned items into a shopping cart.
 - [scan-and-search/](./scenarios/scan-and-search/) — Example that scans a barcode and performs a lookup/search operation.
 - [tip-and-beep/](./scenarios/tip-and-beep/) — Camera scanning with rotating tip messages and beep feedback on successful detection.
 - [show-result-texts-on-the-video/](./scenarios/show-result-texts-on-the-video/) — Overlay decoded text on live video while scanning.
-- [batch-inventory/](./scenarios/batch-inventory/) — Batch scanning workflow for inventory collection and export.
+- [batch-inventory/](./scenarios/batch-inventory/) — Batch scanning workflow for inventory collection with a session summary.
 - [read-a-drivers-license/](./scenarios/read-a-drivers-license/) — Demo for reading and parsing a driver's license image/data.
 - [read-vin/](./scenarios/read-vin/) — Demo for reading and parsing a VIN (vehicle identification number) code.
 - [read-and-parse-GS1-AI/](./scenarios/read-and-parse-GS1-AI/) — Example showing GS1 AI parsing and data extraction.
@@ -170,7 +172,7 @@ If you have any questions, feel free to [contact Dynamsoft support](https://www.
 - [scan-dpm-codes/](./scenarios/scan-dpm-codes/) — Demo for reading Direct Part Mark (DPM) codes etched or marked on surfaces.
 - [scan-1D-Retail/](./scenarios/scan-1D-Retail/) — 1D retail barcode tuning example.
 - [scan-1D-Industrial/](./scenarios/scan-1D-Industrial/) — 1D industrial barcode tuning example.
-- [scan-from-distance/](./scenarios/scan-from-distance/) — Demo for scanning barcodes from a distance (zoom/ROI tuning).
+- [scan-from-distance/](./scenarios/scan-from-distance/) — Demo for scanning barcodes from a distance (auto zoom and decoder tuning).
 - [locate-an-item-with-barcode/](./scenarios/locate-an-item-with-barcode/) — UI to help locate items with barcodes in a list or layout.
 - [grid-barcode-reading/](./scenarios/grid-barcode-reading/) — Scan a grid of DataMatrix / QR codes from an uploaded image with fast scan, layout analysis, and deep decode.
 - [use-typescript-in-ui-definition/](./scenarios/use-typescript-in-ui-definition/) — Uses React as the framework for business logic, TypeScript for the UI definition script portion, and imports the UI definition JS in UMD format.

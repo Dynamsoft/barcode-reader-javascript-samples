@@ -1,25 +1,25 @@
 # ✅ Pick One to Fill
 
-A compact demo that helps pick the correct item from several candidates by scanning barcodes. The sample uses the Dynamsoft Barcode Reader bundle to decode barcodes from camera or image input and demonstrates a simple match-and-highlight UX.
+A compact demo that helps pick the correct item from several candidates by scanning barcodes. The sample uses the Dynamsoft Barcode Reader bundle to decode barcodes from the camera and fills the value into the form field that you selected.
 
 ## Included files
 
 - `index.html` — main demo page.  
 - `index.css` — styles for the demo.  
-- `package-label.png` — sample product label used by the demo.
+- [`form-codes.png`](../../assets/materials/form-codes.png) — sample product label for the demo, in the `assets/materials/` folder of the repository.
 
 ## ✨ Features
 
-- Field-specific Camera Activation Open the camera individually for different fields.
-- Manual control when to start decoding Start decoding manually after aiming at the target to reduce the risk of misreads and missed barcodes.
-- Auto-Fill with Scan Result Automatically populates input fields with scanned barcode values.
+- Field-specific camera activation: Open the camera individually for different fields.
+- Manual control of when to start decoding: Start decoding manually after aiming at the target to reduce the risk of misreads and missed barcodes.
+- Auto-fill with the scan result: Automatically populates input fields with scanned barcode values.
 
 ## 🔄 Sample Usage Flow
 
 1. Click the "Open Camera" button to activate the camera.
-2. Aim at the sample image shown below.
-3. Click the "Decode" button to start barcode recognition.
-4. If only one barcode is detected, its value will be automatically filled into the corresponding field. If multiple barcodes are detected, the video stream will freeze, and you'll need to manually select one from the decoded results to fill in.
+2. Aim at the target barcode on the [sample label](../../assets/materials/form-codes.png).
+3. Click the "Decode to Auto-Fill" button to start barcode recognition.
+4. The value of the first detected barcode is automatically filled into the corresponding field, and the camera closes. If several barcodes are in view, move closer so that only the target barcode is visible.
 
 ## Quick start
 
@@ -32,4 +32,4 @@ Opening HTML files directly may not work as expected. Instead, run a local devel
 ## 📌 Notes
 
 - This usage is especially suitable for scenarios with densely packed barcodes, where secondary confirmation or manual selection is highly needed.
-- You can find a sample reference image in ·./pick-one-to-fill/·
+- You can find the sample reference image at [`assets/materials/form-codes.png`](../../assets/materials/form-codes.png).

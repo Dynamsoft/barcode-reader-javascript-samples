@@ -1,23 +1,23 @@
 # 🗂 Scan Common 2D Codes
 
-A demo focused on decoding common 2D barcode formats (QR, DataMatrix, PDF417, etc.) using the Dynamsoft Barcode Reader (JavaScript edition).
+A demo focused on decoding common 2D barcode formats (QR, DataMatrix, and PDF417) using the Dynamsoft Barcode Reader (JavaScript edition).
 
 ## Included files
 
-- `index.html` — demo page (camera & image input).  
+- `index.html` — demo page (camera view).  
 - `ReadCommon2D.json` — example decoder configuration for common 2D formats.  
 - `index.css` — styles for the demo.  
 
 ## ✨ Features
 
 - Prioritized decoding for frequent 2D symbologies  
-- Demo configuration for 2D-specific tuning (ROI, resolution)  
+- Demo configuration for 2D-specific tuning  
 - Example JSON to tweak decoder behavior
 
 ## 🔧 How it works
 
 - The scanner loads a 2D-focused configuration and decodes frames accordingly.  
-- The demo displays decoded results, format metadata and provides simple controls to adjust ROI or decoder options.
+- The demo displays the format and the text of each decoded result. You can adjust the decoder options in `ReadCommon2D.json`.
 
 ## Quick start
 

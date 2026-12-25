@@ -7,7 +7,7 @@ A demo that scans a grid of DataMatrix / QR codes from an uploaded image. The sc
 - `index.html` — demo page (image upload + grid scanning UI).  
 - `GridFastScan.json` — configuration for the initial fast scan pass.  
 - `GridDeepDecode.json` — configuration for the deep decode pass on missed cells.  
-- `sample_grid.png` — example grid image for testing.  
+- [`datamatrix-grid.png`](../../assets/materials/datamatrix-grid.png) — example grid image for testing, in the `assets/materials/` folder of the repository.  
 
 ## ✨ Features
 
@@ -34,7 +34,7 @@ Opening HTML files directly may not work as expected. Instead, run a local devel
 ## 💡 Tips
 
 - Use high-resolution images for better grid detection accuracy.  
-- The sample image `sample_grid.png` can be used for quick testing.  
+- Click **Try a sample image** to test quickly with `datamatrix-grid.png`.  
 - Adjust the JSON configurations to tune the balance between speed and accuracy.
 
 ## 📌 Notes

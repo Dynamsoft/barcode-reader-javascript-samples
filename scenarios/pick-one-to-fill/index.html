@@ -88,7 +88,7 @@
 
         const resultReceiver = new Dynamsoft.CVR.CapturedResultReceiver();
         resultReceiver.onDecodedBarcodesReceived = (result) => {
-          //  Display the first detected barcode's text in an alert
+          //  Fill the selected field with the text of the first detected barcode
           targetInput.value = result.barcodeResultItems[0].text;
           guideView.style.display = "flex";
           barcodeScannerView.style.display = "none";

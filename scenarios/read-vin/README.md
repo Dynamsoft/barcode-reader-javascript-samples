@@ -1,23 +1,23 @@
 # 🚗 Read a Vehicle Identification Number (VIN)
 
-This focused demo decodes and parses VIN barcodes from vehicle images or live camera input. It shows how to extract structured VIN data and display results in a simple UI.
+This focused demo decodes and parses VIN barcodes from live camera input. It shows how to extract structured VIN data and display results in a simple UI.
 
 ## Included files
 
-- `index.html` — main demo page (camera + image/file input UI)
-- `SampleVIN.jpg` — example image with a VIN barcode (or you can use your own test image)
+- `index.html` — main demo page (camera + UI)
+- [`vin-code.png`](../../assets/materials/vin-code.png) — example image with a VIN barcode, in the `assets/materials/` folder of the repository (or you can use your own test image)
 - `read_vin.json` — JSON template used by the sample.
 - `index.css` — styles for the demo.
 
 ## Features
 
-- Decode VIN barcodes from camera or static image (common 1D/2D formats used for VIN encoding)
+- Decode VIN barcodes from the camera (common 1D/2D formats used for VIN encoding)
 - Validate VIN length/characters and show parsing/validation results
-- Simple UI for testing images, camera input, and parsing rules
+- Simple UI for testing camera input and parsing rules
 
 ## How it works
 
-- The demo initializes the barcode reader and captures either a selected image or live video frames from the camera.
+- The demo initializes the barcode reader and captures live video frames from the camera.
 - When a barcode is detected, the raw text is displayed and validated against VIN rules (length 17, allowed characters). If a parsing template is available, parsed fields are shown alongside the raw VIN.
 
 ## Quick start
@@ -30,8 +30,8 @@ Opening HTML files directly may not work as expected. Instead, run a local devel
 
 ## 💡 Tips
 
-- Use high-resolution images or a higher camera resolution for reliable decoding and parsing.
-- If a barcode isn't found, try cropping the image to the VIN region or increase camera resolution.
+- Use a higher camera resolution for reliable decoding and parsing.
+- If a barcode isn't found, move closer to the VIN region or increase the camera resolution.
 - VIN validation: the demo checks for 17 characters and excludes I, O, Q characters which are not used in VINs.
 
 ## Notes

@@ -43,8 +43,8 @@ Then open the printed URL (`http://localhost:...`), click the start button, and 
 
 You can test without a physical license in two ways:
 
-1. Display [`SampleDriversLicense.jpg`](./SampleDriversLicense.jpg) on another screen and point the camera at it.
-2. Click the image button at the bottom-left of the scanner and select `SampleDriversLicense.jpg`.
+1. Display [`drivers-license-pdf417.png`](../../assets/materials/drivers-license-pdf417.png) on another screen and point the camera at it.
+2. Click the image button at the bottom-left of the scanner and select `drivers-license-pdf417.png`.
 
 The 24-hour trial license is initialized in [`index.html`](./index.html). If the trial notice appears, close it before interacting with the page. For extended evaluation, replace the key with your own license.
 
@@ -57,7 +57,7 @@ Camera access requires `https://` or a localhost origin (`http://localhost`, `ht
 | [`index.html`](./index.html) | Host: license init, `CameraView` / `CameraEnhancer` / `CaptureVisionRouter`, `uiContext`, appends the UI. |
 | [`driver-license.ui.xml`](./driver-license.ui.xml) | Complete UI definition: styles, three screens, `<Include>` of the official camera UI, and the UI script. |
 | [`read_dl.json`](./read_dl.json) | CaptureVision template `ReadDriversLicense`: PDF417-only pipeline. |
-| [`SampleDriversLicense.jpg`](./SampleDriversLicense.jpg) | Sample AAMVA license used to test the camera and the image upload. |
+| [`drivers-license-pdf417.png`](../../assets/materials/drivers-license-pdf417.png) | Sample AAMVA license used to test the camera and the image upload. |
 | [`logo-dynamsoft.png`](./logo-dynamsoft.png) | Logo on the home screen. |
 
 All styles are inside the `.ui.xml`. There is also no UI code in `index.html` — that is deliberate.
@@ -164,7 +164,7 @@ let pInit = (async () => {
 ```
 
 - `pInit` runs once; `start()` awaits it.
-- `pParser` caches the `CodeParser` promise.
+- `parser` holds the `CodeParser` instance.
 - The receiver is registered once, not on every `start()`.
 - `initSettings` loads the `ReadDriversLicense` template.
 
@@ -215,7 +215,7 @@ The sample runs one instance, but scoping keeps it safe if you mount more than o
 | Expected barcodes | `1` |
 | Threads per task | `1` |
 
-Localization uses `LM_CONNECTED_BLOCKS` and `LM_SCAN_DIRECTLY`; decoding uses `DM_BASED_ON_LOC_BIN`, `DM_THRESHOLD_BINARIZATION`, and `DM_DEEP_ANALYSIS` with `TwoDGeneral`. Large images are scaled down before processing.
+Localization uses `LM_CONNECTED_BLOCKS` and `LM_SCAN_DIRECTLY`; decoding uses `DM_BASED_ON_LOC_BIN`, `DM_THRESHOLD_BINARIZATION`, and `DM_DEEP_ANALYSIS` with `TwoDGeneral`. Images are scaled down only if the shorter edge exceeds 100,000 pixels.
 
 The parser specs are loaded in the UI:
 
@@ -243,11 +243,11 @@ Only the first barcode is used (`barcodeResultItems[0]`), matching `ExpectedBarc
 
 1. Put `driver-license.ui.xml`, `read_dl.json`, and `logo-dynamsoft.png` in a public/static directory. If you need offline/self-hosted operation, also copy `dce.ui.v5.xml` and the SDK bundle locally, then update both URLs.
 2. Create a container ref.
-3. In `useEffect` / `onMounted`, create the camera, and router.
+3. In `useEffect` / `onMounted`, create the camera and the router.
 4. Set `uiContext` before appending.
 5. Append `getUIElement()` to the ref, not `document.body`.
 6. On cleanup: remove the element.
-7. Custom the UI by editing `driver-license.ui.xml`. Expand `<Include src>` for editing if necessary.
+7. Customize the UI by editing `driver-license.ui.xml`. Expand `<Include src>` for editing if necessary.
 
 ```jsx
 useEffect(() => {
@@ -282,9 +282,9 @@ Adjust the imports and effect API to your framework and SDK version. React 18 St
 
 You do not need `uiContext` or `ui.xml` for this option:
 
-- Create the camera with simpler UI. As example, here we use the minimal UI.
+- Create the camera with simpler UI. As an example, here we use the minimal UI.
   ```js
-  CameraEnhancer.defaultUIElementURL = null; // even not to use the default
+  CameraEnhancer.defaultUIElementURL = null; // do not use the default UI
   camera = await CameraEnhancer.createInstance();
   container.append(camera.getUIElement());
   ```
@@ -349,9 +349,9 @@ If you change the parsing output shape, update both `generateResultList()` and t
 - **Keep the contract names and shape.** `uiContext = { cvRouter, onDriverLicenseResult }`, `document.currentScript.currentDMCamera`, `camera.dynamsoftExports`.
 - **Keep one result path.** Camera and image upload must both go through `showResult()`; do not fork parsing or rendering.
 - **Keep the version pin in sync.** Update the bundle URL in `index.html` and the `<Include src>` URL together.
-- **Keep it plain HTML.** No build step in this sample;
+- **Keep it plain HTML.** No build step in this sample.
 - **Keep DOM access safe and scoped.** Use `camera.ui.querySelector`, `textContent`, and `replaceChildren`; avoid `document.querySelector` and HTML string interpolation.
-- **Keep the smoke test.** Upload `SampleDriversLicense.jpg` and expect a populated result list (29 fields at the time of writing).
+- **Keep the smoke test.** Upload `drivers-license-pdf417.png` and expect a populated result list.
 - **Keep the README in sync.** If files, flow, or the contract change, update this document.
 
 ## References

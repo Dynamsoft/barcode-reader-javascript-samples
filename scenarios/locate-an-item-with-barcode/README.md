@@ -5,7 +5,8 @@ A focused demo that helps locate and highlight items in a UI by scanning barcode
 ## Included files
 
 - `index.html` — main demo page (camera + UI to locate items).  
-- `icons/` — UI icons used by the sample (checkmark, cross, logo).
+- `index.css` — styles for the demo.  
+- `icons/` — UI icons used by the sample (checkmark, cross, scan button, logo).
 
 ## ✨ Features
 
@@ -35,4 +36,4 @@ Opening HTML files directly may not work as expected. Instead, run a local devel
 ## 📌 Notes
 
 - Serve via localhost or HTTPS to enable camera access.  
-- See the repository root `README.md` for running instructions, trial licenses and API documentation
+- See the repository root `README.md` for running instructions, trial licenses and API documentation links.
