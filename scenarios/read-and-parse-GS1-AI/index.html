@@ -102,7 +102,7 @@
 
       cvRouter.setInput(cameraEnhancer);
 
-      // Filter out unchecked and duplicate results.
+      // Filter out duplicate results.
       const filter = new Dynamsoft.Utility.MultiFrameResultCrossFilter();
       // Filter out duplicate barcodes within 3 seconds.
       filter.enableResultDeduplication("barcode", true);
@@ -261,7 +261,7 @@
     function clickToHide(e) {
       if (e.target === document.body || e.target.id === "span-tip") {
         closeResultAlert();
-        document.removeEventListener("click", arguments.callee);
+        document.removeEventListener("mousedown", clickToHide);
       }
     }
 

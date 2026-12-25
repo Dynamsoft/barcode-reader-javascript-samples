@@ -68,7 +68,7 @@
             // Determine if body `position` is `static`, `relative`, `absolute`, etc.
             const isBodyStyleStatic = bodyStyle.position === "static";
             let bodyStaticTopOffset, bodyStaticLeftOffset;
-            if (isBodyStyleStatic) {
+            if (!isBodyStyleStatic) {
               const bodyRect = document.body.getBoundingClientRect();
               bodyStaticTopOffset = bodyRect.top + parseFloat(bodyStyle.borderTopWidth);
               bodyStaticLeftOffset = bodyRect.left + parseFloat(bodyStyle.borderLeftWidth);
@@ -106,8 +106,8 @@
               // Position the overlay container relative to the document or viewport
               if (isBodyStyleStatic) {
                 /**
-                 * 'convertToPageCoordinates()' is used to converts coordinate of a barcode location to the coordinate relative to the document.
-                 * Then we can place a div element according to the converted coordinate.
+                 * 'convertToPageCoordinates()' converts the coordinates of a barcode location to coordinates relative to the document.
+                 * Then we can place a div element according to the converted coordinates.
                  */
                 const pageTopLeft = cameraEnhancer.convertToPageCoordinates(barcodeTopLeft);
                 const pageBottomRight = cameraEnhancer.convertToPageCoordinates(barcodeBottomRight);
@@ -116,10 +116,10 @@
                 bubbleBoxContainer.style.left = `${pageMidX}px`;
               } else {
                 // if you set body `position` as `relative`, `absolute`, and so on,
-                // we'll have to use set the position relative to the viewport.
+                // we have to set the position relative to the viewport.
                 /**
-                 * 'convertToClientCoordinates()' is used to converts coordinate of a barcode location to the coordinate relative to the viewport.
-                 * Then we can place a div element according to the converted coordinate.
+                 * 'convertToClientCoordinates()' converts the coordinates of a barcode location to coordinates relative to the viewport.
+                 * Then we can place a div element according to the converted coordinates.
                  */
                 const clientTopLeft = cameraEnhancer.convertToClientCoordinates(barcodeTopLeft);
                 const clientBottomRight = cameraEnhancer.convertToClientCoordinates(barcodeBottomRight);

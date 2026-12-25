@@ -225,9 +225,9 @@
       document.querySelector(".total-count-in-this-session .count").innerText = currentSessionResult.length;
       document.querySelector(".time").innerText = getDurationTime(startTime);
       readerResultList();
+      console.log("Current Scan Session Result: ", currentSessionResult);
       currentSessionResult = [];
       renderCurrentSessionScanResult();
-      console.log("Current Scan Session Result: ", currentSessionResult);
     });
   </script>
 </body>

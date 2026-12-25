@@ -83,7 +83,7 @@
           const resultItems = result.items;
           if (!resultItems.length) return;
 
-          if (resultItems.some((item) => item.type === "barcode")) {
+          if (resultItems.some((item) => item.type === Dynamsoft.Core.EnumCapturedResultItemType.CRIT_BARCODE)) {
             Dynamsoft.DCE.Feedback.beep();
           }
 
@@ -97,7 +97,7 @@
             try {
               /**
                * The 'cvs' is the one the sdk worked on,
-               * we can collect it for futher testing and debugging.
+               * we can collect it for further testing and debugging.
                */
               let cvs;
               for (let item of resultItems) {
