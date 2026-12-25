@@ -10,12 +10,12 @@ A focused demo that decodes GS1-formatted barcodes and parses Application Identi
 
 ## ✨ Features
 
-- Decode GS1 barcodes (GS1-128 / GS1 DataBar variants / GS1 Composite) from live camera or static image inputs.  
+- Decode GS1 barcodes (GS1-128 / GS1 DataBar variants / GS1 Composite) from live camera input.  
 - Parse AI-tagged payloads into structured fields (GTIN, batch/lot, expiry, weight, serial, etc.).  
 
 ## 🔧 How it works
 
-- The demo initializes the barcode scanner to decode GS1 payloads from camera frames or image files.  
+- The demo initializes the barcode scanner to decode GS1 payloads from camera frames.  
 - Decoded GS1 strings are parsed by the code parser, which the provided JSON template enables.  
 
 ## Quick start
@@ -28,7 +28,7 @@ Opening HTML files directly may not work as expected. Instead, run a local devel
 
 ## 💡 Tips
 
-- Use high-resolution images or increase camera resolution for small or dense GS1 fields.  
+- Increase the camera resolution for small or dense GS1 fields.  
 - Validate AI date/number formats (some AIs imply decimal places or use YYMMDD dates).  
 
 ## 📌 Notes

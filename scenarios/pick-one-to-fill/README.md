@@ -31,5 +31,5 @@ Opening HTML files directly may not work as expected. Instead, run a local devel
 
 ## 📌 Notes
 
-- This usage is especially suitable for scenarios with densely packed barcodes, where secondary confirmation or manual selection is highly needed.
+- This usage is especially suitable for labels with several barcodes, where each barcode belongs to a different form field.
 - You can find the sample reference image at [`assets/materials/form-codes.png`](../../assets/materials/form-codes.png).
